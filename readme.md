@@ -1,14 +1,55 @@
-# Guía Spec-Driven 2.2
+# Spec-Driven Development - Patrón de Desarrollo
 
 ## Introducción
 
-Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones de diseño (`design.md`) de manera consistente y práctica. Las plantillas están pensadas para cubrir los casos más frecuentes y ofrecer un punto de partida sólido.
+Este proyecto implementa el patrón **Spec-Driven Development**, un enfoque estructurado para construir software de forma incremental, verificable y trazable.
 
-**Importante:** Estas plantillas no son rígidas ni absolutas. Cada organización, equipo o producto tiene su propio contexto técnico, restricciones arquitectónicas y objetivos de negocio. La estructura final del diseño debe adaptarse a esas necesidades específicas.
+El sistema incluye templates, steering files y skills para guiar el desarrollo desde la especificación hasta la implementación.
+
+**Importante:** Las templates son guías flexibles, no reglas rígidas. Adapta según el contexto de tu equipo y proyecto.
 
 ---
 
-## 2.1 component.md - Componente Reutilizable
+## Estructura de un Spec
+
+Cada spec debe contener tres archivos fundamentales:
+
+### 1. requirements.md
+Define **QUÉ** debe hacer el sistema:
+- Requisitos funcionales en formato EARS
+- Escenarios de uso detallados
+- Criterios de aceptación claros
+
+**Template**: `.kiro/templates/requirements/requirements.md`
+
+### 2. design.md
+Define **CÓMO** debe estructurarse el sistema:
+- Arquitectura de componentes
+- Integraciones de APIs
+- Flujo de datos
+- Decisiones técnicas
+
+**Templates disponibles** (elegir según alcance):
+- `component.md` - Componente UI aislado
+- `api-integration.md` - Integración de API
+- `landing.md` - Página landing
+- `feature.md` - Feature completo
+- `migration.md` - Migración técnica
+- `refactor.md` - Refactorización
+
+### 3. tasks.md
+Define **EN QUÉ ORDEN** se construye el sistema:
+- Fases de implementación incremental
+- Tareas con resultados verificables
+- Criterios de completitud por tarea
+
+**Template**: `.kiro/templates/tasks/task.md`
+
+---
+
+## Templates de Design
+
+### 2.1 component.md - Componente Reutilizable
 
 ### Cuándo usar:
 - Creas un componente UI reutilizable
@@ -38,7 +79,23 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
-## 2.2 api-integration.md - Integración de API (Solo Backend)
+### 2.2 landing.md - Página Landing
+
+**Cuándo usar:**
+- Página de marketing/contenido
+- Mucho diseño visual, poca lógica
+- NO tiene formularios complejos
+- Va en `src/pages/[nombre].tsx`
+
+**Ejemplos:**
+- Homepage
+- Página de promoción
+- Landing de campaña
+- Página "Sobre Nosotros"
+
+---
+
+### 2.3 api-integration.md - Integración de API (Solo Backend)
 
 ### Cuándo usar:
 - Integras una API o servicio externo
@@ -60,7 +117,7 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
-## 2.3 feature.md - Feature Completo (Full Stack)
+### 2.4 feature.md - Feature Completo (Full Stack)
 
 ### Cuándo usar:
 - Construyes funcionalidad completa de principio a fin
@@ -86,7 +143,7 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
-## 2.4 migration.md - Migración Técnica
+### 2.5 migration.md - Migración Técnica
 
 ### Cuándo usar:
 - Cambias de una tecnología a otra
@@ -103,7 +160,7 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
-## 2.5 refactor.md - Refactorización
+### 2.6 refactor.md - Refactorización
 
 ### Cuándo usar:
 - Mejoras código existente
@@ -120,7 +177,33 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
+## Archivos de Configuración
 
+### Steering File
+**Ubicación**: `.kiro/steering/spec-driven-development.md`
+
+Steering file que se incluye automáticamente en todas las interacciones con Kiro. Define:
+- Principios fundamentales del patrón
+- Estructura de specs (requirements, design, tasks)
+- Flujo de trabajo completo
+- Reglas para generación de specs
+- Uso de templates
+- Validación de specs
+
+### Skill
+**Ubicación**: `.kiro/skills/design-patterns.md`
+
+Skill que documenta en detalle cada patrón de design. Incluye:
+- Matriz de decisión para selección de template
+- Documentación completa de cada patrón
+- Estructura de archivos por patrón
+- Elementos clave de cada template
+- Ejemplos de uso y anti-patrones
+- Proceso de selección y adaptación
+
+**Activar con**: `@design-patterns` en el chat de Kiro
+
+---
 
 ## Árbol de Decisión
 
@@ -129,6 +212,9 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 │
 ├─ ¿Es un componente UI reutilizable sin lógica de negocio?
 │  └─ SÍ → component.md
+│
+├─ ¿Es una página de contenido/marketing?
+│  └─ SÍ → landing.md
 │
 ├─ ¿Solo integras un servicio/API externo sin UI?
 │  └─ SÍ → api-integration.md
@@ -145,27 +231,102 @@ Esta guía define el sistema Spec-Driven 2.2 para estructurar especificaciones d
 
 ---
 
-## Ubicación de Archivos
+## Ubicación de Templates y Archivos
 
 ```
-src/
-├── common/
-│   ├── components/          # component.md
-│   │   └── [nombre]/
-│   └── services/            # api-integration.md
-│       └── [nombre]/
-└── features/                # feature.md
-    └── [nombre]/
+.kiro/
+├── steering/
+│   └── spec-driven-development.md    # Steering automático
+├── skills/
+│   └── design-patterns.md            # Skill de patrones
+└── templates/
+    ├── requirements/
+    │   └── requirements.md           # Template de requirements
+    ├── design/
+    │   ├── README.md                 # Guía de selección
+    │   ├── component.md              # Componente UI
+    │   ├── landing.md                # Página landing
+    │   ├── api-integration.md        # Integración API
+    │   ├── feature.md                # Feature completo
+    │   ├── migration.md              # Migración técnica
+    │   └── refactor.md               # Refactorización
+    └── tasks/
+        └── task.md                   # Template de tasks
+
+specs/
+└── [nombre-spec]/
+    ├── requirements.md               # QUÉ construir
+    ├── design.md                     # CÓMO estructurar
+    └── tasks.md                      # EN QUÉ ORDEN
 ```
+
+---
+
+## Flujo de Trabajo
+
+### 1. Especificación
+- Crear `requirements.md` usando la template
+- Definir requisitos EARS y escenarios funcionales
+- Establecer criterios de aceptación
+
+### 2. Diseño
+- Elegir template de design según alcance
+- Crear `design.md` definiendo arquitectura
+- Referenciar requirements que cubre
+
+### 3. Planificación
+- Crear `tasks.md` usando la template
+- Organizar implementación en fases progresivas
+- Definir verificaciones para cada tarea
+
+### 4. Implementación
+- Ejecutar tareas en orden definido
+- Validar cada tarea antes de continuar
+- Actualizar estado en tasks.md
 
 ---
 
 ## Principios Clave
 
-1. **Claridad sobre rigidez**: Las plantillas son guías, no camisas de fuerza
-2. **Contexto primero**: Adapta según tu equipo y producto
-3. **Consistencia**: Usa la misma plantilla para casos similares
-4. **Evolución**: Las plantillas pueden mejorar con el tiempo
+1. **Especificación antes de implementación**: Define antes de codificar
+2. **Desarrollo progresivo**: Construye en capas verificables
+3. **Trazabilidad completa**: Mantén conexión requirements → design → tasks → código
+4. **Validación continua**: Verifica cada avance antes de continuar
+5. **Claridad sobre rigidez**: Las templates son guías, no camisas de fuerza
+6. **Contexto primero**: Adapta según tu equipo y producto
+7. **Consistencia**: Usa la misma plantilla para casos similares
+8. **Evolución**: Las plantillas pueden mejorar con el tiempo
+
+---
+
+## Uso con Kiro
+
+### Steering Automático
+El archivo `.kiro/steering/spec-driven-development.md` se incluye automáticamente en todas las interacciones. Kiro conoce:
+- El patrón Spec-Driven Development
+- Las templates disponibles
+- Cómo seleccionar la template correcta
+- Las reglas para generar specs
+
+### Activar Skill
+Para obtener información detallada sobre los patrones de design:
+```
+@design-patterns
+```
+
+Esto carga el skill con documentación completa de cada patrón, ejemplos y guías de uso.
+
+### Generar Specs
+Simplemente pide a Kiro crear un spec:
+```
+Crea un spec para [funcionalidad]
+```
+
+Kiro automáticamente:
+1. Identificará el alcance del trabajo
+2. Seleccionará la template apropiada
+3. Generará requirements.md, design.md y tasks.md
+4. Aplicará los principios de Spec-Driven Development
 
 ---
 
@@ -173,8 +334,19 @@ src/
 
 Este sistema está diseñado para:
 - Reducir ambigüedad en especificaciones
-- Facilitar la comunicación entre equipos
+- Facilitar la comunicación entre equipos y agentes de IA
 - Acelerar el desarrollo con estructura clara
 - Mantener consistencia en el codebase
+- Permitir desarrollo incremental y verificable
+- Asegurar trazabilidad entre requisitos e implementación
 
 Recuerda: **La mejor plantilla es la que tu equipo entiende y usa consistentemente**.
+
+---
+
+## Referencias
+
+- **Steering**: `.kiro/steering/spec-driven-development.md`
+- **Skill**: `.kiro/skills/design-patterns.md`
+- **Templates**: `.kiro/templates/`
+- **Guía de Design**: `.kiro/templates/design/README.md`
