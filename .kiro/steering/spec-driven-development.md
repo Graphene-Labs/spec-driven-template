@@ -90,6 +90,13 @@ Define **EN QUÉ ORDEN** se construye el sistema:
 - Referenciar explícitamente los requirements que implementa
 - Definir arquitectura clara y decisiones técnicas
 - Incluir diagramas o estructuras cuando sea necesario
+- **Consultar skill especializado** para guía detallada del patrón:
+  - `@design-component` para componentes UI
+  - `@design-api-integration` para integraciones de API
+  - `@design-landing` para páginas landing
+  - `@design-feature` para features completos
+  - `@design-migration` para migraciones técnicas
+  - `@design-refactor` para refactorizaciones
 
 ### Al crear tasks.md:
 - Organizar en fases: Base funcional → Implementación incremental → Validación → Refinamiento
@@ -105,12 +112,41 @@ Define **EN QUÉ ORDEN** se construye el sistema:
 - Design: `.kiro/templates/design/`
 - Tasks: `.kiro/templates/tasks/`
 
+### Skills Especializados
+
+Para guía detallada de cada patrón de design, activa el skill correspondiente:
+
+- **@design-component**: Patrón para componentes UI reutilizables
+  - Cuándo usar, estructura, props, estilos, variantes, accesibilidad, testing
+  - Ejemplos completos y anti-patrones
+  
+- **@design-api-integration**: Patrón para integraciones de API
+  - Cliente HTTP, endpoints, transformación de datos, manejo de errores
+  - React Query hooks, testing con MSW, seguridad
+  
+- **@design-landing**: Patrón para páginas landing
+  - Estructura de secciones, assets, responsive design, SEO
+  - Performance, analytics, animaciones, formularios
+  
+- **@design-feature**: Patrón para features completos
+  - Componentes, flujo de datos, state management, rutas
+  - Integraciones, hooks, validaciones, performance
+  
+- **@design-migration**: Patrón para migraciones técnicas
+  - Estrategia, mapeo de componentes, breaking changes
+  - Testing, rollback, codemods, timeline
+  
+- **@design-refactor**: Patrón para refactorizaciones
+  - Motivación, cambios específicos, patrones aplicados
+  - Testing, métricas de éxito, performance
+
 ### Cómo Usar
 1. Identificar el tipo de trabajo (alcance)
 2. Copiar la template correspondiente
-3. Rellenar placeholders `[como este]`
-4. Eliminar secciones que no apliquen
-5. Agregar secciones adicionales si es necesario
+3. **Activar skill especializado** para guía detallada
+4. Rellenar placeholders `[como este]`
+5. Eliminar secciones que no apliquen
+6. Agregar secciones adicionales si es necesario
 
 ### Selección de Template de Design
 

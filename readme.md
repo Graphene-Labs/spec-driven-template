@@ -193,7 +193,7 @@ Steering file que se incluye automáticamente en todas las interacciones con Kir
 ### Skill
 **Ubicación**: `.kiro/skills/design-patterns.md`
 
-Skill que documenta en detalle cada patrón de design. Incluye:
+Skill general que documenta todos los patrones de design. Incluye:
 - Matriz de decisión para selección de template
 - Documentación completa de cada patrón
 - Estructura de archivos por patrón
@@ -202,6 +202,70 @@ Skill que documenta en detalle cada patrón de design. Incluye:
 - Proceso de selección y adaptación
 
 **Activar con**: `@design-patterns` en el chat de Kiro
+
+### Skills Especializados
+
+Cada template de design tiene su propio skill especializado con guía detallada:
+
+#### @design-component
+**Ubicación**: `.kiro/skills/design-component.md`
+
+Guía especializada para componentes UI reutilizables:
+- Props y API del componente
+- Estados internos y dependencias
+- Estilos con Tailwind y SCSS
+- Variantes y accesibilidad
+- Testing y ejemplos completos
+
+#### @design-api-integration
+**Ubicación**: `.kiro/skills/design-api-integration.md`
+
+Guía especializada para integraciones de API:
+- Cliente HTTP y configuración
+- Endpoints y transformación de datos
+- Manejo de errores y retry logic
+- React Query hooks
+- Testing con MSW y seguridad
+
+#### @design-landing
+**Ubicación**: `.kiro/skills/design-landing.md`
+
+Guía especializada para páginas landing:
+- Estructura de secciones (Hero, Features, CTA)
+- Assets y responsive design
+- SEO y meta tags
+- Performance y analytics
+- Animaciones y formularios
+
+#### @design-feature
+**Ubicación**: `.kiro/skills/design-feature.md`
+
+Guía especializada para features completos:
+- Arquitectura de componentes
+- Flujo de datos y state management
+- Rutas e integraciones de API
+- Hooks personalizados
+- Validaciones y performance
+
+#### @design-migration
+**Ubicación**: `.kiro/skills/design-migration.md`
+
+Guía especializada para migraciones técnicas:
+- Estrategia de migración (incremental/big bang)
+- Mapeo de componentes y breaking changes
+- Plan de testing y rollback
+- Codemods y automatización
+- Timeline y gestión de riesgos
+
+#### @design-refactor
+**Ubicación**: `.kiro/skills/design-refactor.md`
+
+Guía especializada para refactorizaciones:
+- Motivación y problemas actuales
+- Estado actual vs deseado
+- Cambios específicos y patrones aplicados
+- Estrategia de refactorización
+- Testing y métricas de éxito
 
 ---
 
@@ -307,14 +371,32 @@ El archivo `.kiro/steering/spec-driven-development.md` se incluye automáticamen
 - Las templates disponibles
 - Cómo seleccionar la template correcta
 - Las reglas para generar specs
+- Los skills especializados disponibles
 
-### Activar Skill
-Para obtener información detallada sobre los patrones de design:
+### Activar Skills
+
+**Skill general de patrones:**
 ```
 @design-patterns
 ```
+Carga documentación general de todos los patrones con matriz de decisión.
 
-Esto carga el skill con documentación completa de cada patrón, ejemplos y guías de uso.
+**Skills especializados por template:**
+```
+@design-component        # Para componentes UI
+@design-api-integration  # Para integraciones de API
+@design-landing          # Para páginas landing
+@design-feature          # Para features completos
+@design-migration        # Para migraciones técnicas
+@design-refactor         # Para refactorizaciones
+```
+
+Cada skill especializado proporciona:
+- Guía detallada del patrón específico
+- Elementos clave con ejemplos de código
+- Mejores prácticas y principios
+- Anti-patrones a evitar
+- Checklist de completitud
 
 ### Generar Specs
 Simplemente pide a Kiro crear un spec:
@@ -327,6 +409,7 @@ Kiro automáticamente:
 2. Seleccionará la template apropiada
 3. Generará requirements.md, design.md y tasks.md
 4. Aplicará los principios de Spec-Driven Development
+5. Sugerirá el skill especializado relevante
 
 ---
 
@@ -347,6 +430,13 @@ Recuerda: **La mejor plantilla es la que tu equipo entiende y usa consistentemen
 ## Referencias
 
 - **Steering**: `.kiro/steering/spec-driven-development.md`
-- **Skill**: `.kiro/skills/design-patterns.md`
+- **Skills**:
+  - General: `.kiro/skills/design-patterns.md`
+  - Component: `.kiro/skills/design-component.md`
+  - API Integration: `.kiro/skills/design-api-integration.md`
+  - Landing: `.kiro/skills/design-landing.md`
+  - Feature: `.kiro/skills/design-feature.md`
+  - Migration: `.kiro/skills/design-migration.md`
+  - Refactor: `.kiro/skills/design-refactor.md`
 - **Templates**: `.kiro/templates/`
 - **Guía de Design**: `.kiro/templates/design/README.md`
